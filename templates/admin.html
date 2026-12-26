@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime Bank AI · Admin &amp; CMS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">ADMIN KNOWLEDGE BASE &amp; CMS</div>
+        <h1>LaBSE + OpenAI Hybrid RAG</h1>
+        <p class="sub">Manage Bengali &amp; English documents, edit chatbot UI &amp; system prompts, and test retrieval.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div id="health" class="status">Checking system…</div>
+        <a href="/" target="_blank" style="font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;">Open User Chatbot ↗</a>
+      </div>
+    </header>
+
+    <section class="panel">
+      <label class="key-label" for="api-key">Admin API Key (leave blank if APP_API_KEY is not set in .env)</label>
+      <input type="password" id="api-key" placeholder="X-API-Key" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;">
+    </section>
+
+    <section class="panel">
+      <h2>1. Batch Upload Documents</h2>
+      <p class="muted">Select multiple PDF or DOCX files at once. Exact duplicates are automatically skipped.</p>
+      <form id="upload-form">
+        <input type="file" id="files" name="files" accept=".pdf,.docx" multiple required>
+        <button type="submit">Upload &amp; Index Batch</button>
+      </form>
+      <div id="upload-status" class="notice"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>2. Indexed Knowledge Base</h2>
+        <button type="button" id="refresh-docs" class="secondary">Refresh</button>
+      </div>
+      <div id="documents"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>3. Chatbot UI &amp; Prompt CMS</h2>
+        <button type="button" id="cms-reset" class="secondary">Reset Defaults</button>
+      </div>
+      <form id="cms-form" class="cms-grid">
+        <div class="cms-row">
+          <div>
+            <label class="key-label">Brand Title</label>
+            <input type="text" id="cms-brand" class="cms-input" required>
+          </div>
+          <div>
+            <label class="key-label">Online Status (EN / BN)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="cms-status-en" class="cms-input" placeholder="English">
+              <input type="text" id="cms-status-bn" class="cms-input" placeholder="বাংলা">
+            </div>
+          </div>
+        </div>
+
+        <div class="cms-row">
+          <div>
+            <label class="key-label">Security Notice Banner (EN)</label>
+            <input type="text" id="cms-notice-en" class="cms-input">
+          </div>
+          <div>
+            <label class="key-label">Security Notice Banner (BN)</label>
+            <input type="text" id="cms-notice-bn" class="cms-input">
+          </div>
+        </div>
+
+        <div class="cms-row">
+          <div>
+            <label class="key-label">Welcome Heading &amp; Subtitle (EN)</label>
+            <input type="text" id="cms-hero-en" class="cms-input" style="margin-bottom:6px;">
+            <input type="text" id="cms-sub-en" class="cms-input">
+          </div>
+          <div>
+            <label class="key-label">Welcome Heading &amp; Subtitle (BN)</label>
+            <input type="text" id="cms-hero-bn" class="cms-input" style="margin-bottom:6px;">
+            <input type="text" id="cms-sub-bn" class="cms-input">
+          </div>
+        </div>
+
+        <div>
+          <label class="key-label">OpenAI System Prompt</label>
+          <textarea id="cms-system-prompt" rows="4"></textarea>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-top:10px;">
+          <button type="submit" style="margin-top:0;">Save CMS Changes</button>
+          <span id="cms-status" class="notice" style="margin:0;"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>4. Test Hybrid Search &amp; OpenAI Answer</h2>
+      <form id="search-form">
+        <textarea id="query" rows="3" placeholder="Ask a question in English or বাংলা…" required></textarea>
+        <div class="search-controls">
+          <label><input type="checkbox" id="generate-answer" checked> OpenAI Answer</label>
+          <label><input type="checkbox" id="use-kb" checked> Use Knowledge Base</label>
+          <label>Top K
+            <select id="top-k">
+              <option value="3" selected>3</option>
+              <option value="5">5</option>
+              <option value="8">8</option>
+            </select>
+          </label>
+          <button type="submit" style="margin-top:0;">Search</button>
+        </div>
+      </form>
+      <div id="search-status" class="notice"></div>
+      <div id="results"></div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
